@@ -1,6 +1,11 @@
 # plumber.R —— 4 个数字输入，强制类型转换 + 兜底，不再 prep()
 library(plumber)
 library(tidymodels)
+#* @get /healthz
+#* @serializer json
+function() {
+  list(status = "ok")
+}
 
 `%||%` <- function(x, y) if (is.null(x)) y else x
 
@@ -105,5 +110,6 @@ function(FMA = NULL, age = NULL, FAC = NULL, X6MWD = NULL, req, res){
   }
   out
 }
+
 
 
